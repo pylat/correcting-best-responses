@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnep"
+version = "0.1.0"
+description = "Decision-dependent proximal point methods for monotone games (BRF, BR^2, FastBR^2)"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Puya Latafat"},
+    {name = "Tatiana Tatarenko"},
+    {name = "Alberto Bemporad"},
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "cvxpy",
+    "clarabel",
+    "quadprog",
+]
+
+[project.optional-dependencies]
+nonlinear = ["cyipopt"]
+test = ["pytest"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.21003"
+Repository = "https://github.com/pylat/correcting-best-responses"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
